@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1517">
+  <title>Organizer Pre-registration | JELEXJACOB</title>
+  <link rel="icon" href="../res/basketballogo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#0d1517;--panel:#142024;--raise:#1b2b2f;--line:#2c4044;--text:#f1efe7;--muted:#9fb0b3;--orange:#ff8a2b;--green:#65d69a;--red:#ff8b7c}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Barlow,system-ui,sans-serif}
+    a{color:inherit}
+    :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+    .wrap{max-width:1120px;margin:auto;padding:0 22px}
+    .hide{display:none!important}
+    h1,h2,h3,.price{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0}
+
+    /* site header */
+    .site{position:sticky;top:0;z-index:10;background:#0d1517ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+    .site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.07em;text-decoration:none}
+    .brand img{width:38px;height:38px;object-fit:contain}
+    .links{display:flex;align-items:center;gap:4px}
+    .links a{padding:8px 13px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+    .links a:hover{color:var(--text);background:var(--raise)}
+    .links a.cta{background:var(--orange);color:#161b1d;font-weight:800;margin-left:6px}
+    .links a.cta:hover{background:#ffa04d}
+
+    /* hero */
+    .hero{border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 85% 0,#4a2a10 0,transparent 55%)}
+    .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding-top:70px;padding-bottom:70px}
+    .hero h1{font-size:clamp(46px,7vw,84px);line-height:1.02}
+    .hero p{max-width:520px;margin:20px 0 28px;color:var(--muted);font-size:20px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .court{width:100%;max-width:380px;justify-self:end;fill:none;stroke:#3b585d;stroke-width:2}
+    .court .rim{stroke:var(--orange);stroke-width:3}
+
+    /* buttons */
+    .btn{display:inline-block;border:0;border-radius:10px;background:var(--orange);color:#161b1d;padding:13px 20px;font:800 16px Barlow,sans-serif;cursor:pointer;text-align:center;text-decoration:none;transition:background .15s}
+    .btn:hover{background:#ffa04d}
+    .btn:disabled{opacity:.55;cursor:wait}
+    .btn.secondary{background:var(--raise);color:var(--text);border:1px solid #3d5459}
+    .btn.secondary:hover{background:#243a3f}
+
+    section{padding:72px 0}
+    .section-head{max-width:620px;margin-bottom:34px}
+    .section-head h2{font-size:clamp(32px,4.5vw,46px);line-height:1.08}
+    .section-head p{color:var(--muted);margin:10px 0 0}
+
+    /* features */
+    .features-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+    .features-grid .section-head{position:sticky;top:96px;align-self:start;margin:0}
+    .feat{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--line)}
+    .feat:last-child{border-bottom:1px solid var(--line)}
+    .feat svg{width:40px;height:40px;fill:none;stroke:var(--orange);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .feat h3{font-size:25px;margin-bottom:4px}
+    .feat p{margin:0;color:var(--muted)}
+
+    /* register */
+    #register{background:var(--panel);border-block:1px solid var(--line)}
+    .register-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+    .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:22px}
+    .steps li{counter-increment:s;position:relative;padding-left:56px}
+    .steps li:before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;border:2px solid var(--orange);color:var(--orange);display:grid;place-items:center;font:400 19px Anton,sans-serif}
+    .steps b{display:block;font-size:18px}
+    .steps span{color:var(--muted)}
+    .auth{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px}
+    .auth h2{font-size:28px;margin-bottom:6px}
+    .auth p{color:var(--muted);margin:4px 0 16px}
+    .authrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field label{display:block;font-size:14px;color:var(--muted);margin:0 0 5px}
+    .field input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--text);font:inherit}
+    .field input:focus{border-color:var(--orange);outline:none}
+    .access-code-card{margin:0 0 18px;padding:16px;border:1px solid var(--orange);border-radius:12px;background:linear-gradient(145deg,#2a1c10,var(--panel))}
+    .access-code-card h3{font:400 22px Anton,Impact,sans-serif;margin:0 0 4px}
+    .access-code-card p{font-size:14px;margin:0 0 12px!important}
+    .access-code-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .access-code-row code{flex:1;min-width:210px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font:700 17px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.06em;overflow-wrap:anywhere;color:var(--text)}
+    .access-code-row .btn{width:auto;margin:0;padding:10px 14px}
+    .auth-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+    .status{margin-top:16px;border-radius:10px;padding:12px 14px;background:var(--panel);color:var(--muted);min-height:46px;border-left:3px solid var(--line)}
+    .status.good{color:var(--green);border-left-color:var(--green)}
+    .status.bad{color:var(--red);border-left-color:var(--red)}
+    .account{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .account.show{display:flex}
+    .substatus{border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--muted);margin-top:8px}
+    .substatus.good{color:var(--green);border-color:#2f6b4c}
+
+    /* plans */
+    .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+    .plan{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+    .plan.featured{background:linear-gradient(160deg,#2a1c10,var(--panel) 60%);border:2px solid var(--orange)}
+    .badge{position:absolute;right:18px;top:-13px;color:#161b1d;background:var(--orange);font-size:13px;font-weight:800;border-radius:99px;padding:3px 12px}
+    .plan h3{font-size:30px}
+    .desc{margin:4px 0 18px;color:var(--muted)}
+    .price{font-size:48px;line-height:1.1}
+    .price small{font:600 16px Barlow,sans-serif;color:var(--muted)}
+    .renew{font-size:14px;color:var(--muted);margin:2px 0 20px}
+    .plan ul{list-style:none;padding:18px 0 0;margin:0 0 26px;border-top:1px solid var(--line);display:grid;gap:11px;flex:1}
+    .plan li{display:flex;gap:10px}
+    .plan li:before{content:"✓";color:var(--green);font-weight:800}
+    .plan .btn{width:100%}
+    .plan:not(.featured) .btn{background:var(--raise);color:var(--text);border:1px solid #3d5459}
+    .plan:not(.featured) .btn:hover{background:var(--orange);color:#161b1d;border-color:var(--orange)}
+
+    /* footer */
+    footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+    footer .wrap{display:grid;gap:14px}
+    footer b{color:var(--text)}
+    .foot-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    /* payment modal */
+    .pay-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:#050909d9;backdrop-filter:blur(5px)}
+    .pay-modal{width:min(100%,520px);border:1px solid #48575a;border-radius:18px;padding:26px;background:var(--panel);box-shadow:0 24px 80px #0009}
+    .pay-modal h2{font-size:32px;margin:0 0 12px}
+    .pay-modal p{color:var(--muted);margin:8px 0 16px}
+    .pay-choice{padding:12px 14px;border:1px solid var(--orange);border-radius:10px;color:#ffb16f;font-weight:800;margin-bottom:18px}
+    .pay-steps{padding-left:22px;color:#e4e9e6;display:grid;gap:8px}
+    .pay-actions{display:flex;gap:10px;margin-top:22px}.pay-actions .btn{flex:1}
+    .pay-error{min-height:22px;color:var(--red);font-size:14px;margin-top:8px}
+    .pay-x{float:right;border:0;background:transparent;color:#b5c0c2;font-size:28px;line-height:1;cursor:pointer}
+
+    @media(max-width:860px){
+      .hero .wrap,.features-grid,.register-grid{grid-template-columns:1fr}
+      .hero .wrap{padding-top:44px;padding-bottom:48px}
+      .court{display:none}
+      .features-grid .section-head{position:static}
+      .plans{grid-template-columns:1fr;max-width:520px;margin:auto}
+      section{padding:52px 0}
+    }
+    @media(max-width:560px){
+      .wrap{padding:0 16px}
+      .links a:not(.cta){display:none}
+      .hero p{font-size:18px}
+      .authrow{grid-template-columns:1fr}
+      .auth{padding:20px}
+      .auth-actions .btn,.hero-actions .btn{width:100%}
+      .pay-actions{display:grid}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../res/basketballogo.png" alt=""><span>JELEXJACOB</span></a>
+      <nav class="links" aria-label="Page sections">
+        <a href="../index.html">League site</a><a href="#features">What you get</a><a href="#plans">Plans</a><a class="cta" href="#register">Pre-register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Pre-register your league.</h1>
+          <p>Pick a monthly plan, pay once, then create your organizer account with the same email. Schedules, sign-ups and league money, all in one place.</p>
+          <div class="hero-actions"><a class="btn" href="#register">Start pre-registration</a><a class="btn secondary" href="#features">See what you get</a></div>
+        </div>
+        <svg class="court" viewBox="0 0 400 360" aria-hidden="true">
+          <rect x="10" y="10" width="380" height="340" rx="4"/>
+          <rect x="135" y="10" width="130" height="190"/>
+          <path d="M135 200a65 65 0 0 0 130 0"/><path d="M135 200a65 65 0 0 1 130 0" stroke-dasharray="8 8"/>
+          <path d="M40 10v100a160 160 0 0 0 320 0V10"/>
+          <path d="M175 38h50"/><circle class="rim" cx="200" cy="55" r="9"/>
+        </svg>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap features-grid">
+        <div class="section-head"><h2>Your league, organized in one place</h2><p>Players register for games. You manage schedules, sign-ups, payments and day-to-day league finances.</p></div>
+        <div>
+          <article class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="27" rx="3"/><path d="M5 16h30M13 4v7M27 4v7"/></svg><div><h3>Set up game days</h3><p>Add game times, venues, fees and registration deadlines. Choose which game players can register for.</p></div></article>
+          <article class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="14" r="6"/><path d="M4 34c0-7 5-11 11-11s11 4 11 11M27 8a6 6 0 0 1 0 12M31 24c3 1 5 5 5 10"/></svg><div><h3>Manage registrations</h3><p>Collect player sign-ups and pre-registrations, then find player records and ticket codes in the organizer panel.</p></div></article>
+          <article class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="22" rx="3"/><path d="M4 16h32M10 25h8"/></svg><div><h3>Review payments</h3><p>Check submitted payment proof, approve registrations, see the paid list and record refunds.</p></div></article>
+          <article class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35V5M5 35h30"/><path d="m10 27 8-9 6 5 10-14"/></svg><div><h3>Track league money</h3><p>Record expenses, sponsorships and advances, then review schedule balances and completed game history.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="register">
+      <div class="wrap register-grid">
+        <div>
+          <div class="section-head"><h2>How pre-registration works</h2></div>
+          <ol class="steps">
+            <li><b>Enter your email and choose a plan</b><span>Use an email you can access. You’ll need it again to create your account.</span></li>
+            <li><b>Pay through QuickPay</b><span>Payment is confirmed automatically. You’re never charged again unless you renew.</span></li>
+            <li><b>Create your organizer account</b><span>Sign up with the same email, save your generated access code, then enter it when signing in to the organizer panel on the main league site.</span></li>
+          </ol>
+        </div>
+        <div class="auth" id="account" aria-label="Checkout and organizer account">
+          <div id="checkout-start"><h2>Start with your email</h2><p>Enter it here, then choose a plan below.</p><div class="field"><label for="buyer-email">Payment and account email</label><input id="buyer-email" type="email" autocomplete="email" placeholder="you@example.com"></div></div>
+          <div id="paid-account" class="hide"><h2>Payment confirmed. Create your account</h2><p>Use the email address you paid with. We’ll verify it before linking your paid plan.</p><div class="access-code-card hide" id="access-code-card"><h3>Your organizer access code</h3><p>Save this code. After signing in on the main league site, enter it when asked to open the organizer panel.</p><div class="access-code-row"><code id="organizer-access-code"></code><button class="btn secondary" id="copy-organizer-code" type="button">Copy code</button></div></div><div class="authrow"><div class="field"><label for="account-email">Paid email</label><input id="account-email" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="password">Create password</label><input id="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div></div><div class="auth-actions"><button class="btn" id="signup">Create organizer account</button><button class="btn secondary" id="signin">I already have an account</button></div></div>
+          <div class="account" id="signed-in"><div><b id="user-email"></b><div class="substatus" id="subscription-status">Checking your plan…</div></div><button class="btn secondary" id="signout">Sign out</button></div>
+          <div class="status" id="message" role="status" aria-live="polite">Choose a plan and enter your email to pay.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="wrap">
+        <div class="section-head"><h2>Choose your plan</h2><p>Monthly access, renewed manually. Pick the level that fits your league.</p></div>
+        <div class="plans" aria-label="Monthly subscription plans">
+          <article class="plan"><h3>Basic</h3><p class="desc">For a league getting organized.</p><div class="price">₱499 <small>/ month</small></div><p class="renew">Pay monthly, renew manually</p><ul><li>One league</li><li>Game schedules and registration</li><li>Player list and payment review</li></ul><button class="btn buy" data-plan="basic">Choose Basic</button></article>
+          <article class="plan featured"><span class="badge">Most popular</span><h3>Pro</h3><p class="desc">For active leagues with regular games.</p><div class="price">₱1,499 <small>/ month</small></div><p class="renew">Pay monthly, renew manually</p><ul><li>Up to three leagues</li><li>Everything in Basic</li><li>Player profiles and finance reports</li><li>Expense tracking and data export</li></ul><button class="btn buy" data-plan="pro">Choose Pro</button></article>
+          <article class="plan"><h3>Max</h3><p class="desc">For growing leagues and larger teams.</p><div class="price">₱3,499 <small>/ month</small></div><p class="renew">Pay monthly, renew manually</p><ul><li>Unlimited leagues</li><li>Everything in Pro</li><li>Multiple organizer accounts</li><li>Custom branding and priority support</li></ul><button class="btn buy" data-plan="max">Choose Max</button></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><b>Monthly billing:</b> payments are renewed manually. No automatic charge is made next month. Access starts after QuickPay confirms payment and lasts one month. Cancel by not renewing. Plans and listed features are initial offers.</p>
+      <div class="foot-links"><span>© JELEXJACOB</span><a href="../index.html">Back to league site</a></div>
+    </div>
+  </footer>
+
+  <div class="pay-overlay hide" id="payment-intro" role="dialog" aria-modal="true" aria-labelledby="pay-intro-title">
+    <section class="pay-modal">
+      <button class="pay-x" id="pay-close" type="button" aria-label="Close">×</button>
+      <h2 id="pay-intro-title">Review your monthly plan</h2>
+      <div class="pay-choice" id="pay-choice"></div>
+      <ol class="pay-steps"><li>Continue to QuickPay to complete this month’s payment.</li><li>After confirmation, save the generated organizer access code shown on this page.</li><li>Create your organizer account using the same email, then enter the code when signing in on the main league site.</li><li>Renew manually each month. You will not be charged automatically.</li></ol>
+      <p id="pay-intro-error" class="pay-error" role="status" aria-live="polite"></p>
+      <div class="pay-actions"><button class="btn secondary" id="pay-cancel" type="button">Go back</button><button class="btn" id="pay-continue" type="button">Continue to QuickPay</button></div>
+    </section>
+  </div>
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+    const sb = createClient("https://ikgmrlouoiwroatxpmhd.supabase.co", "sb_publishable_Ov8yHw8jd03TRSlaq5J4NA_jgjDyqED");
+    const $ = (id) => document.getElementById(id);
+    const planDetails={basic:{name:"Basic",price:"₱499"},pro:{name:"Pro",price:"₱1,499"},max:{name:"Max",price:"₱3,499"}};
+    let selectedPlan="";
+    const message = (text, kind="") => { $("message").textContent=text; $("message").className="status"+(kind?" "+kind:""); };
+    function showOrganizerAccessCode(code){if(!code)return;$("organizer-access-code").textContent=code;$("access-code-card").classList.remove("hide");try{localStorage.setItem("bb_organizer_access_code",code)}catch{}}
+    try{const savedCode=localStorage.getItem("bb_organizer_access_code");if(savedCode)showOrganizerAccessCode(savedCode)}catch{}
+    $("copy-organizer-code").onclick=async()=>{const code=$("organizer-access-code").textContent;if(!code)return;try{await navigator.clipboard.writeText(code);$("copy-organizer-code").textContent="Copied";setTimeout(()=>$("copy-organizer-code").textContent="Copy code",1600)}catch{message("Select and copy the organizer access code manually.","bad")}};
+    async function showSession(session) {
+      const signedIn=!!session; $("signed-in").classList.toggle("show",signedIn);
+      if(!session){$("subscription-status").textContent="No account signed in.";return}
+      $("user-email").textContent=session.user.email||"Organizer account";
+      const {data,error}=await sb.from("plan_subscriptions").select("plan,status,current_period_end").maybeSingle();
+      if(error){$("subscription-status").textContent="Could not load plan status. Please refresh.";return}
+      if(!data){$("subscription-status").textContent="No active plan yet.";return}
+      const end=data.current_period_end?new Date(data.current_period_end).toLocaleDateString():"Not active yet";
+      const active=data.status==="active"&&Date.parse(data.current_period_end)>Date.now();
+      $("subscription-status").textContent=active?`${data.plan.toUpperCase()} · Active through ${end}`:`${data.plan.toUpperCase()} · ${data.status} · Ends ${end}`;
+      $("subscription-status").className="substatus"+(active?" good":"");
+    }
+    async function claimPaidPlan(){const {data,error}=await sb.functions.invoke("claim-subscription",{body:{}});if(error||data?.error){message(data?.error||"Could not connect your paid plan yet. Try again shortly.","bad");return false}await showSession((await sb.auth.getSession()).data.session);message("Organizer account created and paid plan connected.","good");return true}
+    $("signup").onclick=async()=>{const email=$("account-email").value.trim().toLowerCase(),password=$("password").value;if(!email||password.length<8)return message("Use the email you paid with and a password with at least 8 characters.","bad");$("signup").disabled=true;const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+"/plans/plans.html"}});$("signup").disabled=false;if(error)return message(error.message,"bad");if(data.session){await claimPaidPlan()}else message("Check your email and confirm your organizer account. Then return here and sign in to connect the paid plan.","good")};
+    $("signin").onclick=async()=>{const {data,error}=await sb.auth.signInWithPassword({email:$("account-email").value.trim().toLowerCase(),password:$("password").value});if(error)return message(error.message,"bad");await claimPaidPlan()};
+    $("signout").onclick=async()=>{await sb.auth.signOut();await showSession(null);message("Signed out.")};
+    const closePayIntro=()=>{$("payment-intro").classList.add("hide");$("pay-intro-error").textContent=""};
+    document.querySelectorAll(".buy").forEach(button=>button.onclick=()=>{const email=$("buyer-email").value.trim().toLowerCase();if(!email||!email.includes("@")){message("Enter your email before choosing a plan.","bad");$("buyer-email").focus();return}selectedPlan=button.dataset.plan;const p=planDetails[selectedPlan];$("pay-choice").textContent=`${p.name} · ${p.price} per month`;$("pay-intro-error").textContent="";$("payment-intro").classList.remove("hide");$("pay-continue").focus()});
+    $("pay-close").onclick=closePayIntro;$("pay-cancel").onclick=closePayIntro;$("payment-intro").onclick=e=>{if(e.target===$("payment-intro"))closePayIntro()};
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("payment-intro").classList.contains("hide"))closePayIntro()});
+    $("pay-continue").onclick=async()=>{const email=$("buyer-email").value.trim().toLowerCase();if(!selectedPlan)return;$("pay-continue").disabled=true;$("pay-intro-error").textContent="Connecting to QuickPay…";const {data,error}=await sb.functions.invoke("subscription-checkout",{body:{plan:selectedPlan,email}});$("pay-continue").disabled=false;if(error||!data?.url){$("pay-intro-error").textContent=data?.error||"Could not start checkout. Please try again.";return}try{localStorage.setItem("bb_pending_payment_email",email)}catch{}location.href=data.url};
+    sb.auth.onAuthStateChange((_event,session)=>{setTimeout(async()=>{await showSession(session);if(session)await claimPaidPlan()},0)});
+    const {data:{session}}=await sb.auth.getSession();await showSession(session);
+    if(session)await claimPaidPlan();
+    try{if(localStorage.getItem("bb_paid_plan_confirmed")==="1"){$("checkout-start").classList.add("hide");$("paid-account").classList.remove("hide");$("account-email").value=localStorage.getItem("bb_pending_payment_email")||"";message("Payment confirmed. Save your organizer access code, then create your account with the same email.","good")}}catch{}
+    const preselected=new URLSearchParams(location.search).get("plan");
+    const preselectedButton=[...document.querySelectorAll(".buy")].find(button=>button.dataset.plan===preselected);
+    if(preselectedButton){preselectedButton.textContent=`Continue with ${preselectedButton.dataset.plan[0].toUpperCase()+preselectedButton.dataset.plan.slice(1)}`;message(`${preselectedButton.dataset.plan[0].toUpperCase()+preselectedButton.dataset.plan.slice(1)} selected. Enter your email, then continue to payment.`,"good")}
+    const params=new URLSearchParams(location.search);if(params.get("payment")==="checking"){try{$("account-email").value=localStorage.getItem("bb_pending_payment_email")||"";$("buyer-email").value=$("account-email").value}catch{};$("account").scrollIntoView({behavior:"smooth"});message("Checking your payment with QuickPay…");const reference=params.get("ref");let n=0;const timer=setInterval(async()=>{n++;const {data,error}=await sb.functions.invoke("check-subscription-payment",{body:{reference}});if(!error&&data?.paid){clearInterval(timer);try{localStorage.setItem("bb_paid_plan_confirmed","1")}catch{};$("checkout-start").classList.add("hide");$("paid-account").classList.remove("hide");showOrganizerAccessCode(data.access_code);if(session){await claimPaidPlan();message("Payment confirmed. Save your organizer access code, then create your account or sign in.","good")}else message(`Payment confirmed for ${String(data.plan).toUpperCase()}. Save your organizer access code, then create your account with the same email you paid with.`,"good")}if(n>=20){clearInterval(timer);if(!$("paid-account").classList.contains("hide"))return;message("Payment is still processing. Refresh this page in a moment; your payment status will be checked again.")}},2500)}else if(params.get("payment")==="cancelled")message("Checkout cancelled. Choose a plan whenever you’re ready.");
+  </script>
+</body>
+</html>
